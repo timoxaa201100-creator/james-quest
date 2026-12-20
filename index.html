@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James's birthday quest</title>
+<meta name="claude:search" content="A birthday quest page, level one of five. On a black background scattered with faint happy birthday wishes, it asks what a friend says the most; typing the right word unlocks the next level, a joke photo captcha. Like a party scavenger hunt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--gold:#ffd23f;--pink:#ff5d8f;--blue:#5b7cff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;white-space:nowrap;line-height:1}
+#bg .h{font-family:"Bagel Fat One",sans-serif}
+#bg .w{font-family:"Caveat",cursive;font-weight:600}
+#bg .s{font-family:"DM Sans",sans-serif;font-weight:600}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-left,0px)) 40px;display:grid;gap:22px;justify-items:center;text-align:center}
+.top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#ffffffcc}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold)}
+.dots i.on{background:var(--gold)}
+h1{font:400 clamp(42px,12vw,58px)/1 "Bagel Fat One",system-ui,sans-serif;margin:0;color:var(--gold)}
+.q{margin:8px 0 0;font:400 clamp(26px,7vw,32px)/1.1 "Bagel Fat One",system-ui,sans-serif}
+.hint{margin:-10px 0 0;color:#ffffffb3}
+form{display:flex;gap:8px;width:100%}
+input{flex:1;font:600 18px "DM Sans",sans-serif;padding:0 16px;height:54px;border:2px solid #ffffff55;border-radius:14px;background:#111;color:#fff;text-align:center}
+input::placeholder{color:#ffffff66}
+input:focus{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
+button{font:400 20px "Bagel Fat One",sans-serif;height:54px;padding:0 22px;border:0;border-radius:14px;background:var(--gold);color:#000;cursor:pointer}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.msg{min-height:24px;margin:-10px 0 0;font-weight:700;color:var(--pink)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ask,.win{display:grid;gap:22px;justify-items:center;width:100%}
+.win{display:none;gap:14px}
+body.done .ask{display:none}
+body.done .win{display:grid}
+.cap,.end{display:none;width:100%;gap:14px;justify-items:center}
+.boss{display:none;width:100%;gap:16px;justify-items:center}
+.poster{display:none;gap:18px;justify-items:center;width:100%;padding-top:10px}
+body.s2 .cap,body.s3 .boss,body.s4 .end,body.s5 .poster{display:grid}
+body.s2 .win,body.s3 .cap,body.s4 .boss,body.s2 .who,body.s5 .end,body.s5 h1{display:none}
+.phone{width:100%;background:#0d0d0d;border:2px solid #ffffff22;border-radius:26px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#161616;border-bottom:1px solid #ffffff1a}
+.av{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover}
+.row{display:flex;align-items:flex-end;gap:8px;animation:pop .2s ease-out}
+.row.j{flex-direction:row-reverse}
+.row img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}
+.row.cont img{visibility:hidden}
+.bub{display:flex;flex-direction:column;max-width:76%}
+.row.j .bub{align-items:flex-end}
+.bub small{font-size:13px;color:#ffffff88;margin:6px 8px 2px}
+.row .m{max-width:100%}
+.ch b{display:block;font-size:17px}.ch small{display:block;font-size:13px;color:#ffffff88}
+.log{display:flex;flex-direction:column;gap:6px;padding:14px 12px;min-height:300px;max-height:52vh;overflow-y:auto}
+.m{max-width:78%;padding:9px 14px;border-radius:20px;font-size:17px;line-height:1.3;animation:pop .2s ease-out}
+.m.a{align-self:flex-start;background:#2a2a2e;border-bottom-left-radius:6px}
+.m.j{align-self:flex-end;background:#1a73e8;border-bottom-right-radius:6px}
+.m.dots{display:flex;gap:4px;padding:13px 14px}
+.m.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff99;animation:bl 1s infinite}
+.m.dots i:nth-child(2){animation-delay:.15s}.m.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.opts{display:grid;gap:8px;padding:10px 12px 14px;border-top:1px solid #ffffff1a;background:#111}
+.opts button{font:600 16px "DM Sans",sans-serif;height:auto;min-height:48px;padding:8px 14px;border-radius:24px;background:#1f1f1f;color:#fff;border:2px solid #1a73e8;text-align:left}
+.opts button.bd{background:var(--gold);color:#000;border-color:var(--gold);text-align:center;font:400 20px "Bagel Fat One",sans-serif}
+.hb{margin:0;font:400 clamp(64px,19vw,104px)/.88 "Bagel Fat One",sans-serif;color:#fff}
+.nm{margin:-6px 0 0;font:400 clamp(84px,27vw,150px)/.9 "Bagel Fat One",sans-serif;color:var(--gold);text-shadow:5px 5px 0 var(--pink)}
+.poster .pol{background:#fff;padding:10px 10px 34px;transform:rotate(-4deg);width:min(260px,70vw);box-shadow:0 18px 40px #000a}
+.poster .pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.fin{margin:0;font:600 26px/1.15 Caveat,cursive;color:#ffffffdd}
+@media(prefers-reduced-motion:reduce){.m,.m.dots i{animation:none}}
+.arena{display:grid;justify-items:center;gap:6px}
+.face{width:min(210px,56vw);height:auto}
+.face path,.face circle{transition:all .35s}
+.arena.mad{animation:sh .35s}
+.bubble{margin:0;background:#fff;color:#111;font-weight:700;font-size:18px;padding:12px 16px;border-radius:16px;max-width:30ch;position:relative}
+.bubble::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+.meter{display:flex;align-items:center;gap:10px;width:100%;font-weight:700}
+.bar{flex:1;height:18px;background:#222;border-radius:9px;overflow:hidden;border:2px solid #ffffff33}
+.bar i{display:block;height:100%;width:100%;background:#ff3b3b;transition:width .4s,background .4s}
+.meter b{width:48px;text-align:right}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.acts button{font:700 16px "DM Sans",sans-serif;height:auto;min-height:54px;padding:8px 10px;background:#1b1b1b;color:#fff;border:2px solid #ffffff44}
+.acts button.bad{border-color:#ff5d8f66}
+.acts button.bd{grid-column:1/-1;background:var(--gold);color:#000;border-color:var(--gold)}
+#go4{grid-column:1/-1}
+.card{width:100%;background:#fff;color:#222;border-radius:6px;padding:8px;text-align:left;box-shadow:0 10px 40px #0008}
+.head{background:#1a73e8;color:#fff;padding:16px 18px;border-radius:2px}
+.head small{display:block;font-size:14px;opacity:.9}
+.head b{display:block;font-size:21px;line-height:1.2;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.t{position:relative;padding:0;border:0;border-radius:0;height:auto;background:none;box-shadow:none;aspect-ratio:1;overflow:hidden}
+.t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .15s}
+.t.on img{transform:scale(.82)}
+.t::after{content:"";position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:#1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transform:scale(.4);transition:.15s}
+.t.on::after{opacity:1;transform:none}
+.err{display:none;margin:10px 4px 0;color:#d93025;font-weight:700;font-size:17px}
+.card.bad .err{display:block}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:4px}
+.foot span{font-size:13px;color:#666}
+.foot button{background:#1a73e8;color:#fff;font:700 16px "DM Sans",sans-serif;height:46px;padding:0 22px;border-radius:4px}
+.foot button:disabled{opacity:.45;cursor:default}
+#go2{margin-top:6px}
+.big{font:400 clamp(72px,22vw,110px)/.9 "Bagel Fat One",sans-serif;color:var(--pink);margin:0}
+.win p{margin:0;font-size:17px;max-width:34ch}
+.next{margin-top:6px;border:2px dashed #ffffff66;border-radius:16px;padding:14px 18px;font-weight:700}
+.who{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+.who img{width:110px;height:auto;display:block;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.who p{margin:0 0 22px;font:600 22px/1.1 Caveat,cursive;color:#ffffffcc;text-align:left}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main>
+  <div class="top"><span>Quest 1 of 5</span><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <h1>Happy birthday, James</h1>
+
+  <section class="ask">
+    <h2 class="q">What does Aaron say the most?</h2>
+    <p class="hint">One word. You've heard it a hundred times.</p>
+    <form id="f" autocomplete="off">
+      <input id="answer" name="answer" placeholder="Type it here" aria-label="Your answer" autocapitalize="off" spellcheck="false">
+      <button type="submit">Go</button>
+    </form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section class="win" aria-live="polite">
+    <p class="big">Chill.</p>
+    <p>Level 1 cleared. Aaron would be proud. Probably. He'd just say "chill".</p>
+    <button type="button" id="go2">Level 2 →</button>
+  </section>
+
+  <section class="cap" aria-live="polite">
+    <div class="card">
+      <div class="head"><small>Security check</small><b>Select the one photo where James looks like a legend</b></div>
+      <div class="grid" id="grid"></div>
+      <p class="err" id="err">Error. You're a legend in all of them.</p>
+      <div class="foot"><span>Not a robot. Just a legend.</span><button type="button" id="ver" disabled>Verify</button></div>
+    </div>
+  </section>
+
+  <section class="boss" aria-live="polite">
+    <h2 class="q">Calm Down Miss Bianca</h2>
+    <div class="arena" id="arena">
+      <svg viewBox="0 0 200 200" class="face" aria-hidden="true">
+        <path d="M40 92 Q38 26 100 24 Q162 26 160 92 L166 150 Q140 128 100 130 Q60 128 34 150 Z" fill="#3b2418"/>
+        <circle cx="100" cy="100" r="58" id="skin" fill="#ff7a5c"/>
+        <path d="M44 78 Q60 36 100 38 Q140 36 156 78 Q128 58 100 60 Q72 58 44 78Z" fill="#3b2418"/>
+        <g fill="none" stroke="#14213d" stroke-width="3">
+          <circle cx="78" cy="100" r="14"/><circle cx="122" cy="100" r="14"/><path d="M92 100h16"/>
+        </g>
+        <circle cx="78" cy="101" r="4" fill="#14213d"/><circle cx="122" cy="101" r="4" fill="#14213d"/>
+        <path id="bl" d="M62 80 L92 86" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+        <path id="br" d="M138 80 L108 86" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+        <path id="mouth" d="M82 134 Q100 122 118 134" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
+        <g id="steam" fill="#ffffff99"><circle cx="38" cy="50" r="8"/><circle cx="28" cy="36" r="6"/><circle cx="162" cy="50" r="8"/><circle cx="172" cy="36" r="6"/></g>
+      </svg>
+      <p class="bubble" id="say">JAMES. Where is your homework?</p>
+    </div>
+    <div class="meter"><span>Anger</span><div class="bar"><i id="fill"></i></div><b id="pct">100%</b></div>
+    <div class="acts" id="acts"></div>
+  </section>
+
+  <section class="end">
+    <div class="phone">
+      <div class="ch"><img class="av" src="av-aaron.jpg" alt=""><div><b>Aaron</b><small id="stat">online</small></div></div>
+      <div class="log" id="log"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <section class="poster" aria-live="polite">
+    <p class="hb">Happy<br>Birthday</p>
+    <p class="nm">James</p>
+    <div class="pol"><img src="j8.jpg" alt="James"></div>
+    <p class="fin">Quest complete. 5 / 5.<br>Now go chill.</p>
+  </section>
+
+  <div class="who"><img src="aaron-cut.png" alt="Aaron"><p>this is Aaron,<br>in case you forgot</p></div>
+</main>
+<div class="conf" id="conf"></div>
+<script>
+{
+  const words = ["Happy Birthday", "HAPPY BIRTHDAY", "Happy B-day, James", "Make a wish", "Have the best year yet", "Stay chill", "Many happy returns", "Cake first, questions later", "Another lap around the sun", "Wishing you all the best", "Party time", "Big things this year", "Level up", "HBD James", "Hope it's a good one", "Eat too much cake", "Here's to you", "Cheers to another year", "You deserve it", "Have a great one", "Blow out the candles", "Best day of the year", "Go easy on the cake", "Legend", "Happy birthday, bro"];
+  const cols = ["#ffd23f", "#ff5d8f", "#5b7cff", "#ffffff", "#3ec1d3"];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const bg = document.getElementById("bg");
+  const draw = () => {
+    seed = 7;
+    const W = innerWidth, H = innerHeight, cw = W < 600 ? 150 : 210, ch = 64;
+    const cols_n = Math.ceil(W / cw) + 1, rows_n = Math.ceil(H / ch) + 1;
+    let out = "";
+    for (let r = 0; r < rows_n; r++) for (let c = 0; c < cols_n; c++) {
+      const w = words[Math.floor(rnd() * words.length)];
+      const isH = /happy birthday/i.test(w) && rnd() < .7;
+      const cls = isH ? "h" : rnd() < .5 ? "w" : "s";
+      const size = isH ? 18 + rnd() * 16 : cls === "w" ? 17 + rnd() * 6 : 11 + rnd() * 3;
+      const x = c * cw - cw / 2 + rnd() * cw * .6, y = r * ch - 10 + rnd() * ch * .5;
+      const rot = (rnd() * 30 - 15).toFixed(1), op = (isH ? .13 + rnd() * .1 : .2 + rnd() * .15).toFixed(2);
+      out += `<span class="${cls}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${size.toFixed(0)}px;color:${cols[Math.floor(rnd() * cols.length)]};opacity:${op};transform:rotate(${rot}deg)">${w}</span>`;
+    }
+    bg.innerHTML = out;
+  };
+  draw();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 150); });
+
+  const key = "Y2hpbA==";
+  const wrong = ["Nope. Try again.", "Aaron would never say that.", "Not even close. Think harder.", "Listen to him for five minutes, it'll come to you.", "Wrong. Very not chill of you."];
+  let n = 0;
+  const f = document.getElementById("f"), inp = document.getElementById("answer"), msg = document.getElementById("msg");
+  const norm = s => s.toLowerCase().replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+  const confetti = () => {
+    const c = document.getElementById("conf");
+    c.innerHTML = Array.from({length: 70}, () => `<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s"></i>`).join("");
+    setTimeout(() => c.innerHTML = "", 4500);
+  };
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const v = norm(inp.value);
+    if (!v) return;
+    const k = atob(key);
+    if (v === k || v === k + "in" || v === k + "ing") {
+      document.body.classList.add("done");
+      document.querySelector("#dots i").classList.add("on");
+      confetti(); scrollTo({top: 0, behavior: "smooth"});
+      return;
+    }
+    msg.textContent = wrong[n++ % wrong.length];
+    f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    inp.select();
+  });
+
+  const top = document.querySelector(".top span"), dotEls = document.querySelectorAll("#dots i");
+  const grid = document.getElementById("grid"), ver = document.getElementById("ver"), card = document.querySelector(".card");
+  grid.innerHTML = [1,2,3,4,5,6,7,8,9].map(i => `<button type="button" class="t" aria-label="Photo ${i}"><img src="j${i}.jpg" alt=""></button>`).join("");
+  document.getElementById("go2").addEventListener("click", () => {
+    document.body.classList.add("s2"); top.textContent = "Quest 2 of 5"; scrollTo({top: 0});
+  });
+  let picked = false;
+  grid.addEventListener("click", e => {
+    const t = e.target.closest(".t");
+    if (!t || picked) return;
+    picked = true;
+    t.classList.add("on");
+    const rest = [...grid.children].filter(x => x !== t);
+    rest.forEach((x, i) => setTimeout(() => x.classList.add("on"), 350 + i * 110));
+    setTimeout(() => {
+      card.classList.add("bad");
+      ver.disabled = false; ver.textContent = "Continue";
+    }, 350 + rest.length * 110 + 200);
+  });
+  ver.addEventListener("click", () => {
+    document.body.classList.add("s3"); top.textContent = "Quest 3 of 5";
+    dotEls[1].classList.add("on"); scrollTo({top: 0});
+  });
+
+  // Level 3: Calm Down Miss Bianca
+  const moves = [
+    {t: "I did my homework", d: [-18, -8, -4], say: ["Hm. Fine. I'll check it.", "You said that already.", "Yes, yes. The homework."]},
+    {t: "Sorry", d: [-14, -7, -3], say: ["Sorry doesn't grade papers.", "Sorry again? Really?", "Okay, okay. Stop apologizing."]},
+    {t: "I tried my best", d: [-14, -7, -3], say: ["...I can see some effort.", "Your best could be better.", "Fine. I believe you. Mostly."]},
+    {t: "It wasn't me", d: [22], bad: true, say: ["EXCUSE ME?", "Oh, so it was the dog?", "Don't you dare.", "Office. Now."]},
+  ];
+  const used = moves.map(() => 0);
+  let anger = 100, bday = false;
+  const acts = document.getElementById("acts"), say = document.getElementById("say"), arena = document.getElementById("arena");
+  const $ = id => document.getElementById(id);
+  const render = () => {
+    const a = Math.max(0, Math.min(100, anger)), k = a / 100;
+    $("fill").style.width = a + "%";
+    $("fill").style.background = a > 60 ? "#ff3b3b" : a > 25 ? "#ffb020" : "#3ecf6e";
+    $("pct").textContent = Math.round(a) + "%";
+    $("skin").setAttribute("fill", `rgb(${Math.round(255)},${Math.round(214 - 92 * k)},${Math.round(178 - 86 * k)})`);
+    const tilt = 6 + 14 * k;
+    $("bl").setAttribute("d", `M62 ${84 - tilt / 2} L92 ${84 + tilt / 2}`);
+    $("br").setAttribute("d", `M138 ${84 - tilt / 2} L108 ${84 + tilt / 2}`);
+    const curve = 122 + 26 * (1 - k);
+    $("mouth").setAttribute("d", `M82 134 Q100 ${curve.toFixed(0)} 118 134`);
+    $("steam").style.opacity = k > .6 ? 1 : 0;
+  };
+  const drawActs = () => {
+    acts.innerHTML = moves.map((m, i) => `<button type="button" data-i="${i}" class="${m.bad ? "bad" : ""}">${m.t}</button>`).join("")
+      + (anger <= 40 && !bday ? `<button type="button" data-i="b" class="bd">It's my birthday</button>` : "");
+  };
+  acts.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || anger <= 0) return;
+    const i = b.dataset.i;
+    if (i === "b") {
+      bday = true; anger = 0; say.textContent = "...Oh. Happy birthday, James. You may pass.";
+      render();
+      acts.innerHTML = `<button type="button" id="go4" class="bd">Level 4 →</button>`;
+      confetti();
+      return;
+    }
+    const m = moves[i], n = used[i]++;
+    anger += m.d[Math.min(n, m.d.length - 1)];
+    anger = Math.max(anger > 0 ? 8 : 0, Math.min(100, anger));
+    say.textContent = m.say[n % m.say.length];
+    if (m.bad) { arena.classList.remove("mad"); void arena.offsetWidth; arena.classList.add("mad"); }
+    if (anger <= 40 && !bday && n === 0 && !m.bad) say.textContent += " ...Anything else?";
+    render(); drawActs();
+  });
+  document.addEventListener("click", e => {
+    if (e.target.id !== "go4") return;
+    document.body.classList.add("s4"); top.textContent = "Quest 4 of 5";
+    dotEls[2].classList.add("on"); scrollTo({top: 0});
+    chatRound(0);
+  });
+  render(); drawActs();
+
+  // Level 4: fake chat with Aaron
+  const rounds = [
+    {a: ["yo", "you need to chill"], r: ["chill about what?", "bro what", "ok"]},
+    {a: ["chill bro", "just chill"], r: ["I AM chill", "you're not making sense", "fine. chilling"]},
+    {a: ["no", "you need to chill MORE"], r: ["HOW", "teach me then", "bro it's my birthday"]},
+    {a: ["exactly", "birthday = chill"], r: ["that makes no sense", "ok mr chill", "can I go now?"]},
+    {a: ["chill", "ok fine", "happy birthday bro"], r: []},
+  ];
+  const log = $("log"), opts = $("opts"), stat = $("stat");
+  const esc = s => s.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  let last = "";
+  const add = (cls, html) => {
+    const who = cls[0] === "j" ? "j" : "a", cont = who === last;
+    last = who;
+    const r = document.createElement("div");
+    r.className = "row " + who + (cont ? " cont" : "");
+    r.innerHTML = `<img src="av-${who === "a" ? "aaron" : "james"}.jpg" alt=""><div class="bub">${cont ? "" : `<small>${who === "a" ? "Aaron" : "James"}</small>`}<div class="m ${cls}">${html}</div></div>`;
+    log.appendChild(r); log.scrollTop = log.scrollHeight;
+    return r.querySelector(".m");
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function chatRound(i) {
+    const R = rounds[i];
+    opts.innerHTML = "";
+    for (const line of R.a) {
+      stat.textContent = "typing…";
+      const d = add("a dots", "<i></i><i></i><i></i>");
+      await wait(650 + line.length * 25);
+      d.className = "m a"; d.textContent = line;
+      log.scrollTop = log.scrollHeight;
+      await wait(250);
+    }
+    stat.textContent = "online";
+    opts.innerHTML = R.r.length
+      ? R.r.map((t, k) => `<button type="button" data-k="${k}">${esc(t)}</button>`).join("")
+      : `<button type="button" class="bd" id="go5">Next →</button>`;
+    opts.dataset.i = i;
+  }
+  opts.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "go5") { finale(); return; }
+    const i = +opts.dataset.i;
+    add("j", esc(rounds[i].r[+b.dataset.k]));
+    opts.innerHTML = "";
+    setTimeout(() => chatRound(i + 1), 500);
+  });
+  function finale() {
+    document.body.classList.add("s5"); top.textContent = "Quest complete";
+    dotEls.forEach(d => d.classList.add("on"));
+    scrollTo({top: 0});
+    confetti(); setTimeout(confetti, 1600); setTimeout(confetti, 3200);
+  }
+}
+</script>
+</body>
+</html>
